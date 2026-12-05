@@ -7533,7 +7533,8 @@ function chFreeBytesAt pFolder
       put empty into tAvail
    end try
    set the defaultFolder to tSaved
-   -- nested guards: `or` evaluates both operands (engine note 2.5)
+   -- nested guards, right whether or not `or` short-circuits (engine
+   -- note 2.5: it does)
    if tAvail is not a number then
       return empty
    end if
