@@ -31,7 +31,7 @@ local sPolling          -- "true" while the timer loop is armed
 /**
 Title: TorrentXT Helpers
 
-Author: Seth Morrow Software
+Author: xTalk Suite contributors
 
 Description:
 The script-side poll loop and formatting helpers for TorrentXT. Put this

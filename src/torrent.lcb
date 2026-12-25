@@ -62,7 +62,7 @@ library org.openxtalk.library.torrent
 use com.livecode.foreign
 
 metadata version is "0.1.0"
-metadata author is "Seth Morrow Software"
+metadata author is "OpenXTalk"
 metadata title is "TorrentXT"
 
 -- Android gives a process no socket without the INTERNET permission. OXT's

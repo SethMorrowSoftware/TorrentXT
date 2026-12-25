@@ -267,7 +267,7 @@ local sNextHandle            -- monotonic handle allocator (0 is never valid)
 /**
 Title: OnionXT
 
-Author: Seth Morrow Software
+Author: xTalk Suite contributors
 
 Description:
 A Tor transport and rendezvous layer for OpenXTalk. OnionXT dials any TCP
