@@ -27,9 +27,11 @@ required** - the engine then resolves the `c:torrentxt>` binding automatically v
 
 - No `sudo`, no copying a loose library to `/usr/lib`, no `LD_LIBRARY_PATH`, no
  rename. The committed per-platform binary is found by the mapping.
-- In the OXT IDE: install the `.lce` package the same way you install any
- extension. Your stack then sees the `library org.openxtalk.library.torrent` and
- its public `bt*` handlers on the message path.
+- Download the `.lce` package from the
+ [extensions site](https://sethmorrowsoftware.github.io/xtalk-suite/#torrentxt), and
+ in the OXT IDE choose it in **Tools > Extension Manager** with **+**. Your stack
+ then sees the `library org.openxtalk.library.torrent` and its public `bt*`
+ handlers on the message path.
 
 Then put the **poll dispatcher** on the message path so you can drive the engine
 with plain event handlers instead of a hand-rolled loop:

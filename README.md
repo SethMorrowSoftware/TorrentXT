@@ -96,7 +96,9 @@ the address it listens on (`btSetString tSession, "listen_interfaces", "<address
 
 ## Install
 
-Install the packaged extension in the OpenXTalk IDE like any other. Your stack then sees
+Download the `torrentxt` package, an `.lce` file, from the
+[extensions site](https://sethmorrowsoftware.github.io/xtalk-suite/#torrentxt), and choose it
+in the IDE's **Tools > Extension Manager** with **+**. Your stack then sees
 `library org.openxtalk.library.torrent` and its public `bt*` handlers; the engine resolves the
 `c:torrentxt>` binding through `the revLibraryMapping`.
 
