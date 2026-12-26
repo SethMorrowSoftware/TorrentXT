@@ -270,6 +270,17 @@ else()
             "FetchContent built libtorrent but the expected target "
             "(torrent-rasterbar) is missing — did the pinned tag change its CMake?")
     endif()
+
+    # macOS: libtorrent includes its own copy of Apple's <net/route.h>, which is
+    # under the Apple Public Source License, where the SDK has the header itself.
+    # src/apple/ holds a file of that name which takes the SDK's; in front of
+    # libtorrent's own include folder it is the one found
+    # (tests/route_header_test.cpp holds that). Not for iOS, whose SDK lacks the
+    # header: that is what the copy is for.
+    if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND TARGET torrent-rasterbar)
+        target_include_directories(torrent-rasterbar BEFORE PRIVATE
+                                   "${CMAKE_CURRENT_SOURCE_DIR}/src/apple")
+    endif()
     message(STATUS "TorrentXT: using FetchContent libtorrent @ ${TORRENTXT_LIBTORRENT_TAG} (heavy build)")
 endif()
 
@@ -502,6 +513,19 @@ if(TORRENTXT_BUILD_TESTS)
         # -fno-sanitize-recover; halt_on_error makes ASan stop at the first fault).
         set_tests_properties(record_handle_test PROPERTIES
             ENVIRONMENT "UBSAN_OPTIONS=halt_on_error=1;ASAN_OPTIONS=halt_on_error=1")
+    endif()
+
+    # route_header_test — macOS only, and compiled, never run: that the name
+    # "libtorrent/aux_/route.h" leads to src/apple's file with the include
+    # folders libtorrent is built with. A target of the build, so a wrong header
+    # fails it before any test starts.
+    if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND TARGET torrent-rasterbar
+       AND NOT TORRENTXT_USE_SYSTEM_LIBTORRENT)
+        add_library(route_header_test OBJECT
+                    "${CMAKE_CURRENT_SOURCE_DIR}/tests/route_header_test.cpp")
+        target_include_directories(route_header_test PRIVATE
+                                   $<TARGET_PROPERTY:torrent-rasterbar,INCLUDE_DIRECTORIES>)
+        target_link_libraries(route_header_test PRIVATE torrentxt_flags)
     endif()
 
     # (b) torrent_smoke_test — links the shim + libtorrent. Covers session

@@ -87,11 +87,11 @@ CMake calls `find_package(LibtorrentRasterbar 2.0 ...)` and links the imported
 
 **Upstream versions in the committed binaries.** Linux and macOS carry the pinned
 **libtorrent 2.0.11**. The Windows release lanes use vcpkg's **unpinned** `libtorrent` port,
-so the committed DLLs carry **libtorrent 2.1.1** (and OpenSSL 3.6); the shim supports both
+so the committed DLLs carry **libtorrent 2.1.2** (and OpenSSL 3.6); the shim supports both
 generations (`../CLAUDE.md` gotcha 5). Pinning the Windows port too (a vcpkg baseline or
 overlay, or FetchContent) is what it would take
 so all five platforms ship the same engine version; today they do not, and whether to pin
-or to accept 2.1.1 is an open owner call.
+or to accept vcpkg's is an open owner call.
 
 ## Platform notes
 

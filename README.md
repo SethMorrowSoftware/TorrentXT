@@ -52,8 +52,8 @@ The native engine ships **bundled inside the extension**: no `sudo`, no loose li
 |---|---|---|
 | Linux | x86-64 | libtorrent 2.0.11, static libstdc++ and OpenSSL 3.5; floor **glibc 2.28** (manylinux_2_28) |
 | Linux | x86 (32-bit) | libtorrent 2.0.11; floor glibc 2.38 plus the system `libssl.so.3` / `libcrypto.so.3` (no manylinux i686 image exists) |
-| Windows | x86-64 | libtorrent **2.1.1** (vcpkg), static OpenSSL |
-| Windows | x86 (32-bit) | libtorrent **2.1.1** (vcpkg), static OpenSSL |
+| Windows | x86-64 | libtorrent **2.1.2** (vcpkg), static OpenSSL |
+| Windows | x86 (32-bit) | libtorrent **2.1.2** (vcpkg), static OpenSSL |
 | macOS | universal (arm64 + x86-64) | since 2026-08-27: libtorrent 2.0.11, static OpenSSL; unsigned (the linker's ad-hoc signature, accepted by the owner 2026-08-23), so a browser-downloaded copy needs its quarantine attribute cleared |
 
 Every torrentxt harness figure with a recorded platform came from Windows (see
